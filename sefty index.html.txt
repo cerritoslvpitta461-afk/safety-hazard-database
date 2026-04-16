@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高处作业安全技术规范合规性审计</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css">
+    <style>
+        :root {
+            --main-color: #00f0ff;
+            --bg-color: #050a15;
+            --accent-color: #ff0055;
+            --warning-color: #ffcc00;
+            --success-color: #00ffaa;
+        }
+        .reveal { 
+            background: radial-gradient(circle at center, #111a2e 0%, #050a15 100%); 
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; 
+        }
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--main-color);
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        .reveal h1 { font-size: 2.4em; }
+        .reveal h2 { font-size: 1.6em; }
+        .reveal h3 { 
+            font-size: 1.4em; 
+            border-bottom: 2px solid var(--main-color); 
+            padding-bottom: 10px; 
+            display: inline-block;
+        }
+        .reveal p, .reveal li { color: #d0d8e8; font-size: 32px; line-height: 1.6; text-align: left; }
+        .tech-box {
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px solid var(--main-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,240,255,0.1) inset;
+            margin-top: 20px;
+        }
+        .data-highlight { 
+            color: var(--warning-color); 
+            font-weight: bold; 
+            font-family: 'Consolas', monospace; 
+            font-size: 1.1em;
+        }
+        .strong-rule { 
+            color: var(--accent-color); 
+            font-weight: bold; 
+            text-shadow: 0 0 8px rgba(255,0,85,0.6); 
+        }
+        strong { color: var(--accent-color); }
+        .revision-note {
+            background: rgba(0, 255, 170, 0.1);
+            border-left: 6px solid var(--success-color);
+            padding: 15px;
+            font-size: 26px !important;
+            margin-top: 15px;
+            color: #fff !important;
+        }
+        .tech-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 24px !important; }
+        .tech-table th {
+            background: rgba(0, 240, 255, 0.15);
+            color: var(--main-color);
+            border: 1px solid var(--main-color);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .tech-table td {
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 15px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        .status-active { color: var(--success-color); font-weight: bold; text-shadow: 0 0 5px rgba(0,255,170,0.5);}
+        
+        /* AI 助手相关样式 */
+        .ai-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .ai-input {
+            width: 80%;
+            height: 120px;
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px solid var(--main-color);
+            color: #fff;
+            font-size: 24px;
+            padding: 15px;
+            border-radius: 8px;
+            resize: none;
+            margin-bottom: 20px;
+            font-family: inherit;
+        }
+        .ai-button {
+            background: rgba(0, 240, 255, 0.2);
+            color: var(--main-color);
+            border: 2px solid var(--main-color);
+            padding: 10px 30px;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+        .ai-button:hover {
+            background: var(--main-color);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.8);
+        }
+        .ai-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .ai-output {
+            width: 80%;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid var(--accent-color);
+            color: #d0d8e8;
+            font-size: 24px;
+            text-align: left;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- 第一页：审计报告封面 -->
+            <section>
+                <h2 style="font-size: 1.4em; color: #8892b0; text-shadow: none;">高处作业安全技术规范</h2>
+                <h1 style="margin: 20px 0;">合规性审查与数据矩阵</h1>
+                <div class="tech-box" style="display: inline-block; text-align: center; margin-top: 30px;">
+                    <p style="text-align: center; margin: 0; color: #fff; font-size: 36px;"><strong>Lead Safety Standards Auditor</strong></p>
+                    <p style="text-align: center; margin: 10px 0 0 0; color: var(--success-color); font-size: 24px; font-family: monospace;">SYSTEM.STATUS: ONLINE | DATA.VERSION: 最新现行标准库</p>
+                </div>
+            </section>
+
+            <!-- 第二页：专业数据检索指引 -->
+            <section>
+                <h3>模块 A：关键防护装备技术指标矩阵</h3>
+                <div class="tech-box">
+                    <ul style="list-style-type: square; margin-left: 40px;">
+                        <li><span style="color:var(--main-color); font-weight:bold; font-size: 36px;">GB 5725-2025 (安全网)</span> <span class="status-active" style="font-size:24px">[现行]</span>
+                            <ul style="font-size: 28px; margin-top: 10px;">
+                                <li><strong>物理指标：</strong>CⅠ级安全网贯穿测试时，重物底部距样品表面垂直距离<strong>应</strong>为 <span class="data-highlight">1 m</span>，网体<strong>不应</strong>出现破裂。</li>
+                                <li><div class="revision-note"><strong>【标准修订说明】</strong>：代替 GB 5725-2009。全新升级了测试方法，明确水平/垂直使用的耐贯穿及耐冲击性能差异。</div></li>
+                            </ul>
+                        </li>
+                        <li style="margin-top: 30px;"><span style="color:var(--main-color); font-weight:bold; font-size: 36px;">GB 3608-2025 (高处作业分级)</span> <span class="status-active" style="font-size:24px">[现行]</span>
+                            <ul style="font-size: 28px; margin-top: 10px;">
+                                <li><strong>电气指标：</strong><span class="data-highlight">10 kV</span> 及以下危险电压带电体距离<strong>应</strong> &ge; <span class="data-highlight">1.7 m</span>。</li>
+                                <li><div class="revision-note"><strong>【标准修订说明】</strong>：代替 GB/T 3608-2008。删除了客观危险因素中的风速；更改了高温作业的引用标准。</div></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 第三页：标准化检查表格编制 -->
+            <section>
+                <h3>模块 B：建筑施工高处作业标准化检查表</h3>
+                <table class="tech-table">
+                    <thead>
+                        <tr>
+                            <th width="10%">序号</th>
+                            <th width="15%">检查对象</th>
+                            <th width="18%">检查项目&关键数据</th>
+                            <th width="35%">规范要求细节</th>
+                            <th width="15%">依据标准文号及条款</th>
+                            <th width="7%">状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center;">01</td>
+                            <td>临边防护</td>
+                            <td>栏杆高度与封闭</td>
+                            <td><span class="strong-rule">规范要求（强条）</span>：坠落高度基准面 <span class="data-highlight">2 m</span> 及以上进行临边作业时，<strong>应</strong>设置防护栏杆，并<strong>应</strong>采用密目式安全立网封闭。</td>
+                            <td style="font-size: 20px;">JGJ 80-2016<br>第 4.1.1 条</td>
+                            <td class="status-active" style="font-size: 20px;">现行</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">02</td>
+                            <td>洞口作业</td>
+                            <td>电梯井口防护</td>
+                            <td><span class="strong-rule">规范要求（强条）</span>：电梯井口<strong>应</strong>设置防护门，其高度<strong>不应</strong>小于 <span class="data-highlight">1.5 m</span>，底端距地<strong>不应</strong>大于 <span class="data-highlight">50 mm</span>。</td>
+                            <td style="font-size: 20px;">JGJ 80-2016<br>第 4.2.1 条</td>
+                            <td class="status-active" style="font-size: 20px;">现行</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">03</td>
+                            <td>悬空作业</td>
+                            <td>垂直安全空间</td>
+                            <td>规范要求：计算防坠落系统时，垂直余量必须保障作业人员足底不触地，需精确加上缓冲器最大展开长度及 <span class="data-highlight">1.5 m</span> 人体余量。</td>
+                            <td style="font-size: 20px;">GB 23468-2025<br>附录 A.2</td>
+                            <td class="status-active" style="font-size: 20px;">现行</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 20px; color: var(--warning-color); text-align: left; margin-top: 15px;">
+                    ⚠️ <strong>模块 C：合规性判定逻辑：</strong>当识别到数据冲突时（如地方标准 DB 严于国家标准 GB/JGJ），必须无条件遵循<strong>“从严执行”</strong>原则。
+                </p>
+            </section>
+
+            <!-- 第四页：AI智能审计助手 -->
+            <section>
+                <h3>✨ AI 智能审计助手</h3>
+                <p style="font-size: 24px; text-align: center; color: #8892b0; margin-bottom: 20px;">输入现场勘查场景，调用大模型进行合规性实时研判</p>
+                <div class="ai-container">
+                    <textarea id="ai-scenario-input" class="ai-input" placeholder="例如：审计现场发现，作业人员在3.5米高的建筑临边进行施工作业，现场未设置防护栏杆，作业人员仅佩戴了安全帽，未系挂安全带。请分析该场景的合规性。"></textarea>
+                    <button id="ai-btn" class="ai-button" onclick="analyzeScenario()">✨ 智能合规分析</button>
+                    <div id="ai-output" class="ai-output" style="display: none;"></div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: false,
+            history: false,
+            controls: true,
+            progress: true,
+            center: true,
+            width: 1920,
+            height: 1080,
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 2.0,
+            transition: 'convex'
+        });
+
+        // Gemini API 集成逻辑
+        const apiKey = ""; 
+
+        // 带有指数退避重试的 fetch 函数
+        async function fetchWithRetry(url, options, retries = 5) {
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    return await response.json();
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    await new Promise(res => setTimeout(res, delays[i]));
+                }
+            }
+        }
+
+        // 调用 Gemini 接口分析场景
+        async function analyzeScenario() {
+            const inputStr = document.getElementById('ai-scenario-input').value;
+            const outputDiv = document.getElementById('ai-output');
+            const btn = document.getElementById('ai-btn');
+
+            if (!inputStr.trim()) return;
+
+            // 更新 UI 状态
+            btn.disabled = true;
+            btn.innerHTML = '✨ 正在链接底层大模型...';
+            outputDiv.style.display = 'block';
+            outputDiv.innerHTML = '<span style="color: var(--main-color);">[SYSTEM] 数据引擎启动中，正在检索标准库...</span>';
+
+            // 构建 Prompt
+            const promptText = `作为一名安全技术规范审计专家，请分析以下高处作业场景的合规性。
+            请直接指出违规点，并给出可能违反的国家或行业标准（优先参考建筑施工相关的 JGJ 80、GB 3608、GB 5725等标准）。
+            要求：高度专业，结构化输出，简明扼要，拒绝感性描述。
+            
+            现场场景描述：${inputStr}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }],
+                systemInstruction: { parts: [{ text: "你是资深注册安全工程师，熟知国家高处作业和坠落防护的各项现行安全标准。" }] }
+            };
+
+            try {
+                const data = await fetchWithRetry(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                let resultText = data.candidates?.[0]?.content?.parts?.[0]?.text || '无法生成分析结果，请稍后再试。';
+                
+                // 将 Markdown 加粗和换行转换为 HTML 显示格式
+                resultText = resultText.replace(/\*\*(.*?)\*\*/g, '<strong style="color: var(--success-color);">$1</strong>');
+                resultText = resultText.replace(/\n/g, '<br>');
+                
+                outputDiv.innerHTML = resultText;
+            } catch (error) {
+                outputDiv.innerHTML = `<span style="color: var(--accent-color);">[ERROR] 审计核心调用失败: 网络错误或服务不可用。(${error.message})</span>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '✨ 重新分析';
+            }
+        }
+    </script>
+</body>
+</html>
